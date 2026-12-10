@@ -1,0 +1,27 @@
+{
+  "name": "@eoe-score/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/client.ts",
+    "./schema": "./src/schema.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "generate": "env -u DATABASE_URL -u DATABASE_URL_UNPOOLED bun --env-file=../../.env run drizzle-kit generate",
+    "migrate": "env -u DATABASE_URL -u DATABASE_URL_UNPOOLED bun --env-file=../../.env run drizzle-kit migrate",
+    "studio": "env -u DATABASE_URL -u DATABASE_URL_UNPOOLED bun --env-file=../../.env run drizzle-kit studio",
+    "check-connection": "env -u DATABASE_URL -u DATABASE_URL_UNPOOLED bun --env-file=../../.env run scripts/check-connection.ts",
+    "build": "echo 'no build step (TS source is consumed directly)'"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "^0.45.4"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^7.0.2"
+  }
+}

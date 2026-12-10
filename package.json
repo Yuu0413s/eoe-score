@@ -1,0 +1,26 @@
+{
+  "name": "eoe-score",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "bun run --filter @eoe-score/api dev",
+    "dev:web": "bun run --filter @eoe-score/web dev",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "bun test apps/api packages",
+    "build": "bun run --filter '*' build",
+    "db:generate": "bun run --filter @eoe-score/db generate",
+    "db:migrate": "bun run --filter @eoe-score/db migrate",
+    "db:studio": "bun run --filter @eoe-score/db studio",
+    "db:check-connection": "bun run --filter @eoe-score/db check-connection"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eoe-score-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Web（eoe-score.yuu0413.com/*）より細かいパターンなので、/api/* はこちらに届く
+  "routes": [
+    { "pattern": "eoe-score.yuu0413.com/api", "zone_name": "yuu0413.com" },
+    { "pattern": "eoe-score.yuu0413.com/api/*", "zone_name": "yuu0413.com" }
+  ]
+}

@@ -1,0 +1,24 @@
+name: Release
+
+# v で始まるタグ（例: v0.1.0）を push すると、GitHub のリリースを作る。
+# リリースノートは、前のタグから今までにマージされた PR の一覧を GitHub が自動で作る（分類は .github/release.yml）
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Create release with generated notes
+        run: gh release create "$TAG" --repo "$REPO" --title "$TAG" --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}

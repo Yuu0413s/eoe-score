@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.wrangler/
+*.tsbuildinfo
+
+# env（秘密情報を含むので、絶対にコミットしない）
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# db dumps
+*.dump
+*.sql.gz
+
+# editor / os
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# neonctl のコンテキストファイル
+.neon

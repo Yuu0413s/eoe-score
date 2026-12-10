@@ -1,0 +1,13 @@
+# 自動で作るリリースノートの分類。PR に付けたラベルで分ける
+# （Issue のテンプレートが付けるラベルと同じ名前にそろえている）
+changelog:
+  categories:
+    - title: ✨ 機能の追加・改善
+      labels:
+        - enhancement
+    - title: 🐛 不具合の修正
+      labels:
+        - bug
+    - title: 🔧 設定・ドキュメント・その他
+      labels:
+        - "*"
