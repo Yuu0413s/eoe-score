@@ -56,21 +56,6 @@ Closes #
 
 ## AIレビュー
 
-### CodeRabbit（自動）
-
-PR作成時に自動でレビューが走ります（日本語）。設定は `.coderabbit.yaml`。
-
-- [ ] CodeRabbit の指摘に対応した（または対応不要の理由を返信した）
-
-主なコマンド（PRコメントに書く）:
-
-| コマンド                    | 内容                                 |
-| --------------------------- | ------------------------------------ |
-| `@coderabbitai review`      | 手動で再レビュー                     |
-| `@coderabbitai full review` | 差分ではなく全体を再レビュー         |
-| `@coderabbitai resolve`     | 未対応コメントをすべて解決済みにする |
-| `@coderabbitai pause`       | このPRのレビューを一時停止           |
-
 ### Codex レビュー依頼
 
 以下のプロンプトをそのまま Codex に渡す。
